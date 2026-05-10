@@ -1,0 +1,5 @@
+# Ignore the compiled executable
+bank_app
+*.o
+*.out
+.DS_Store
