@@ -4,6 +4,8 @@
 #include <iostream>
 #include <map>
 #include <memory>
+#include <string>
+
 class Bank
 {
 	std::string name;
@@ -16,4 +18,5 @@ class Bank
 						 Account_Type a_type = Account_Type::STANDARD, int fee = 0);
 	friend std::ostream &operator<<(std::ostream &COUT, const Bank &b);
 };
+
 #endif

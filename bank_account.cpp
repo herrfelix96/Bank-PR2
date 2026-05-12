@@ -8,17 +8,6 @@
 
 unsigned Account::next_id = 0;
 
-void Account::validate_owners()
-{
-	for (auto it = owners.begin(); it != owners.end();)
-	{
-		if ((it->second).expired())
-			it = owners.erase(it);
-		else
-			++it;
-	}
-}
-
 Account::Account(std::string name, int dispo, int balance, std::shared_ptr<Customer> owner)
 {
 	if (name.empty())
@@ -33,7 +22,7 @@ Account::Account(std::string name, int dispo, int balance, std::shared_ptr<Custo
 	this->dispo = dispo;
 	this->balance = balance;
 	id = next_id++;
-	this->owners[id] = owner;
+	this->owners[owner->get_id()] = owner;
 }
 
 Account::~Account()
@@ -74,8 +63,12 @@ bool Account::share_account(std::shared_ptr<Customer> new_owner)
 	auto found = owners.find(new_owner->get_id());
 	if (found != owners.end())
 		return false;
-	owners[new_owner->get_id()] = new_owner;
-	return new_owner->add_account(get_id(), shared_from_this());
+	if (new_owner->add_account(get_id(), shared_from_this())) // Try if it succeeds
+	{
+		owners[new_owner->get_id()] = new_owner;
+		return true;
+	}
+	return false;
 }
 bool Account::remove_owner(unsigned id)
 {

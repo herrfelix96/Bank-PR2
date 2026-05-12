@@ -3,6 +3,8 @@
 #include <iostream>
 #include <map>
 #include <memory>
+#include <string>
+
 class Account;
 //////////////// ENUM CLASS
 enum class Account_Type

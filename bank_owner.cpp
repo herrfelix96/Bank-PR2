@@ -25,13 +25,14 @@ bool Bank_Owner::transfer_bank(Bank_Owner &target)
 		return false;
 	return target.add_bank(bank);
 }
-const std::map<unsigned, std::shared_ptr<Customer>>& Bank_Owner::get_customers() const
+const std::map<unsigned, std::shared_ptr<Customer>> &Bank_Owner::get_customers() const
 {
 	if (!bank)
 		throw std::runtime_error{"Bank_Owner get_customer() failed."};
 	return bank->get_customers();
 }
-void Bank_Owner::create_customer(std::string name, std::string acc_name, int dispo, int balance, Account_Type a_type, int fee)
+void Bank_Owner::create_customer(std::string name, std::string acc_name, int dispo, int balance, Account_Type a_type,
+								 int fee)
 {
 	if (!bank)
 		throw std::runtime_error{"Bank_Owner create_cusomter() failed. No bank exists."};

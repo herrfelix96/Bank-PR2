@@ -4,6 +4,7 @@
 #include <map>
 #include <memory>
 #include <string>
+
 class Customer;
 
 class Account : public std::enable_shared_from_this<Account>
@@ -14,7 +15,6 @@ class Account : public std::enable_shared_from_this<Account>
 	int balance;
 	std::map<unsigned, std::weak_ptr<Customer>> owners;
 	static unsigned next_id; // in cpp file initialize!
-	void validate_owners();
 
   public:
 	Account(std::string name, int dispo, int balance, std::shared_ptr<Customer> owner);
