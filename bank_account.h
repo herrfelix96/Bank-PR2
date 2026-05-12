@@ -1,15 +1,10 @@
 #ifndef BANK_ACCOUNT_H
 #define BANK_ACCOUNT_H
-#include "account_type.h"
 #include <iostream>
 #include <map>
 #include <memory>
 #include <string>
 class Customer;
-//////////////// ENUM CLASS
-
-std::ostream &operator<<(std::ostream &COUT, Account_Type type);
-//////////////// END ENUM
 
 class Account : public std::enable_shared_from_this<Account>
 {

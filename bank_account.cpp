@@ -8,18 +8,6 @@
 
 unsigned Account::next_id = 0;
 
-//////////////// ENUM CLASS
-
-std::ostream &operator<<(std::ostream &COUT, Account_Type type)
-{
-	if (type == Account_Type::STANDARD)
-		COUT << "Standard";
-	if (type == Account_Type::SPECIAL)
-		COUT << "Special";
-	return COUT;
-}
-//////////////// END ENUM
-
 void Account::validate_owners()
 {
 	for (auto it = owners.begin(); it != owners.end();)
@@ -44,8 +32,8 @@ Account::Account(std::string name, int dispo, int balance, std::shared_ptr<Custo
 	this->name = name;
 	this->dispo = dispo;
 	this->balance = balance;
-	this->owners[id] = owner;
 	id = next_id++;
+	this->owners[id] = owner;
 }
 
 Account::~Account()
@@ -53,14 +41,14 @@ Account::~Account()
 }
 int Account::withdraw(int x)
 {
-	if (x < 0 || balance - x < -dispo)
+	if (x <= 0 || balance - x < -dispo)
 		throw std::runtime_error{"withdraw amount exceeds dispo limit."};
 	balance = balance - x;
 	return balance;
 }
 int Account::deposit(int x)
 {
-	if (x < 0)
+	if (x <= 0)
 		throw std::runtime_error{"cant deposit negative sum."};
 	balance = balance + x;
 	return balance;
@@ -96,9 +84,10 @@ bool Account::remove_owner(unsigned id)
 	auto owner = owners.find(id);
 	if (owner == owners.end())
 		return false;
+	owner->second.lock()->delete_account(this->id); /* delete this object from customer's acc list. !! this->id is
+													   different from function argument "id" !! */
 	owners.erase(owner);
 	return true;
-	// TODO delete this object from id_customer list
 }
 
 std::ostream &operator<<(std::ostream &COUT, const Account &p)
@@ -154,13 +143,12 @@ Special_Account::Special_Account(std::string name, int dispo, int balance, std::
 int Special_Account::withdraw(int x)
 {
 	int withdraw_amount = x + fee;
-	if (get_balance() - withdraw_amount < -get_dispo())
+	if (get_balance() - withdraw_amount < -get_dispo() || x <= 0)
 		throw std::runtime_error{"special_account withdraw failed."};
-	Account::withdraw(withdraw_amount);
-	return get_balance();
+	return Account::withdraw(withdraw_amount);
 }
 std::string Special_Account::additional_output() const
 {
-	return "Special";
+	return "Special, " + std::to_string(fee);
 }
 

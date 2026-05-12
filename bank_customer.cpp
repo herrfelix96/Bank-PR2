@@ -1,5 +1,5 @@
-#include "bank_customer.h"
 #include "bank_account.h"
+#include "bank_customer.h"
 #include <iostream>
 #include <map>
 #include <memory>
@@ -55,9 +55,12 @@ bool Customer::transfer(int amount, unsigned source_id, std::shared_ptr<Customer
 	if (source_id == target_id)
 		throw std::runtime_error{"transfer method failed. same ID."};
 	auto found_source = accounts.find(source_id);
-	auto found_target = (target->get_accounts()).find(target_id);
-	if (found_source != accounts.end() && found_target != (target->get_accounts()).end())
+	auto found_target = target->get_accounts().find(target_id);
+	
+	if (found_source != accounts.end() && found_target != target->get_accounts().end())
 	{
+		if (amount > found_source->second->get_balance() + found_source->second->get_dispo() || amount <= 0) //Dispo is a negative number, so -(-) == +
+			return false;
 		found_source->second->withdraw(amount);
 		found_target->second->deposit(amount);
 		return true;
@@ -90,4 +93,23 @@ bool Customer::add_account(unsigned new_id, std::shared_ptr<Account> new_account
 	accounts[new_id] = new_account;
 	return true;
 }
+bool Customer::delete_account(unsigned account_id)
+{
+	auto found_account = accounts.find(account_id);
+	if (found_account == accounts.end())
+		return false;
+	accounts.erase(found_account);
+	return true;
+}
 
+//////////////// ENUM OVERLOAD
+
+std::ostream &operator<<(std::ostream &COUT, Account_Type type)
+{
+	if (type == Account_Type::STANDARD)
+		COUT << "Standard";
+	if (type == Account_Type::SPECIAL)
+		COUT << "Special";
+	return COUT;
+}
+//////////////// END ENUM

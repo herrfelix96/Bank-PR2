@@ -1,11 +1,17 @@
 #ifndef BANK_CUSTOMER_H
 #define BANK_CUSTOMER_H
-#include "account_type.h"
 #include <iostream>
 #include <map>
 #include <memory>
 class Account;
-
+//////////////// ENUM CLASS
+enum class Account_Type
+{
+	STANDARD,
+	SPECIAL
+};
+std::ostream &operator<<(std::ostream &COUT, Account_Type type); // Defined in .cpp
+//////////////// END ENUM
 class Customer : public std::enable_shared_from_this<Customer>
 {
 	unsigned id;
@@ -26,6 +32,7 @@ class Customer : public std::enable_shared_from_this<Customer>
 	friend std::ostream &operator<<(std::ostream &COUT, const Customer &p);
 	// Custom
 	bool add_account(unsigned new_id, std::shared_ptr<Account> new_account);
+	bool delete_account(unsigned account_id);
 };
 
 #endif
